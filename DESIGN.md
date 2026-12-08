@@ -149,7 +149,7 @@ A saturated logo pink wrapping deep navy pages, with white ink, one yellow pen a
 - **Photo Corner** (photo-corner): the paper photo corners.
 
 ### Named Rules
-**The One Pen Rule.** Gel yellow is the only action colour. A tappable thing is yellow or written in yellow; no other hue becomes a button.
+**The One Pen Rule.** Gel yellow is the only action colour. A tappable thing is yellow or written in yellow; no other hue becomes a button. Exception: the top nav links are white pills with a thick border in one logo stripe each (Nosotros red, Niveles orange, Celebraciones green, Familias teal, Contacto purple), filling with that colour on hover; on the mobile sheet they are outlined in the same colours. The CTA stays yellow.
 
 **The Cover Frames, the Page Speaks Rule.** Pink is the cover around the pages, not a page colour. Reading text never sits on pink except the nav, footer and the short sticky note, all in navy.
 

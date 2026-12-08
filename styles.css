@@ -120,9 +120,31 @@ h2.hand { font-size: clamp(3rem, 5.6vw, 4.8rem); color: var(--ink); margin-botto
 }
 .nav.scrolled { box-shadow: 0 6px 18px -10px rgba(80, 10, 50, .55); }
 .brand img { width: 52px; height: 52px; border-radius: 50%; box-shadow: 0 4px 10px -4px rgba(80, 10, 50, .5); }
-.links { display: flex; gap: 26px; margin-left: auto; }
-.links a { color: var(--gel-ink); font-weight: 700; text-decoration: none; font-size: 1.02rem; padding: 6px 0; border-bottom: 2px solid transparent; }
-.links a:hover { border-bottom-color: var(--gel-ink); }
+/* Cada sección es un botón bordeado con un color del logo */
+.links { display: flex; gap: 12px; margin-left: auto; }
+.links a[href="#nosotros"]    { --c: var(--r1); --c-ink: var(--gel-ink); }
+.links a[href="#niveles"]     { --c: var(--r2); --c-ink: var(--gel-ink); }
+.links a[href="#galeria"]     { --c: var(--r4); --c-ink: var(--gel-ink); }
+.links a[href="#testimonios"] { --c: var(--r5); --c-ink: var(--gel-ink); }
+.links a[href="#contacto"]    { --c: var(--r7); --c-ink: #fff; }
+.links a {
+  display: inline-flex; align-items: center; gap: .5em;
+  color: var(--gel-ink); font-weight: 800; text-decoration: none; font-size: 1rem; line-height: 1;
+  padding: 10px 16px; border-radius: 999px;
+  background: #fff; border: 3px solid var(--c, var(--gel-ink));
+  box-shadow: 0 4px 0 var(--c, var(--gel-ink));
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease), background-color .2s, color .2s;
+}
+.links a::before { content: ""; width: .6em; height: .6em; border-radius: 50%; background: var(--c, var(--gel-ink)); flex: none; }
+.links a:hover { background: var(--c); color: var(--c-ink); transform: translateY(-2px); box-shadow: 0 6px 0 rgba(23, 33, 58, .35); }
+.links a:hover::before { background: currentColor; }
+.links a:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--c); }
+@media (max-width: 1080px) and (min-width: 821px) {
+  .nav { gap: 18px; }
+  .links { gap: 8px; }
+  .links a { padding: 9px 12px; font-size: .95rem; }
+  .links a::before { display: none; }
+}
 .nav-cta { padding: 11px 16px; }
 .menu-btn { display: none; }
 
@@ -396,8 +418,14 @@ h2.hand { font-size: clamp(3rem, 5.6vw, 4.8rem); color: var(--ink); margin-botto
     display: none;
   }
   .links.open { display: flex; }
-  .links a { color: var(--ink); font-family: var(--hand); font-weight: 600; font-size: 1.9rem; padding: 10px 0; border-bottom: 2px dashed var(--page-line); }
-  .links a:last-child { border-bottom: 0; }
+  .links { gap: 12px; padding: 16px 20px 20px; }
+  .links a {
+    justify-content: flex-start; color: var(--ink); background: transparent;
+    font-family: var(--hand); font-weight: 600; font-size: 1.9rem;
+    padding: 8px 18px; border-radius: 16px; box-shadow: none;
+  }
+  .links a::before { width: .45em; height: .45em; }
+  .links a:hover { background: var(--c); color: var(--c-ink); box-shadow: none; transform: none; }
   .wa-float { display: inline-flex; }
 }
 
