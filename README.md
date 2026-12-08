@@ -16,6 +16,13 @@ Ejemplo, cambiar un horario:
 Si quieres agregar el correo, escríbelo en `"email": ""`.
 Si una sección queda sin testimonios (`"testimonios": []`), se oculta sola.
 
+Otros textos que puedes cambiar en `content.json`:
+- `"portada_fotos"`: las 3 fotos de la portada, con su texto escrito a mano (`"texto"`) y su descripción para lectores de pantalla (`"descripcion"`).
+- `"quienes_somos"` → `"frase"`: la frase grande escrita a mano. `"foto"` y `"foto_texto"`: la foto de esa sección.
+- `"niveles_texto"`, `"galeria_texto"`, `"contacto_texto"`: el texto bajo cada título.
+
+Los emojis (✨, 🇨🇱, ❤️…) se pueden dejar en `content.json`, pero la web no los muestra: en algunos computadores se ven como letras o cuadros.
+
 ## Cambiar o agregar fotos
 
 1. Entra a la carpeta **`fotos`** → **Add file → Upload files** y sube la foto (ej. `fonda.jpg`).

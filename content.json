@@ -6,16 +6,27 @@
   "descripcion": "Estamos ubicados en Vitacura y tenemos excelentes áreas para disfrutar el aire libre. Agenda tu visita y ven a conocernos.",
   "aviso": "✨ ¡Matrículas 2027 abiertas! Asegura el cupo de tu niño o niña.",
 
+  "portada_fotos": [
+    { "foto": "fotos/fonda-2.jpg", "texto": "Fonda Be Happy", "descripcion": "Niño con chamanto y chupalla en la Fonda Be Happy" },
+    { "foto": "fotos/mama-1.jpg", "texto": "Día de la mamá", "descripcion": "Celebración del Día de la Mamá en el jardín" },
+    { "foto": "fotos/papa-1.jpg", "texto": "Día del papá", "descripcion": "Celebración del Día del Papá en el jardín" }
+  ],
+
   "quienes_somos": {
     "titulo": "Quiénes somos",
+    "frase": "Somos una familia de educadoras que cuida a cada niño como si fuera nuestro.",
     "texto": "En Be Happy acompañamos a las familias en los primeros años de sus hijos, para seguir creciendo, aprendiendo y disfrutando juntos. Celebramos cada etapa con días temáticos, fiestas y mucho juego al aire libre.",
     "destacados": [
       { "icono": "🎨", "titulo": "Aprender jugando", "texto": "Arte, música, cuentos y juego libre todos los días." },
       { "icono": "🌳", "titulo": "Excelentes áreas al aire libre", "texto": "Patio para correr, explorar y andar en bicicleta y scooter." },
       { "icono": "💛", "titulo": "Equipo cercano", "texto": "Educadoras que conocen a cada niño por su nombre." },
       { "icono": "🎉", "titulo": "Celebraciones", "texto": "Fonda, Semana del Jardín, Día del niño, Día del cine, cumpleaños y más." }
-    ]
+    ],
+    "foto": "fotos/cumpleanos-3.jpg",
+    "foto_texto": "Un cumpleaños en la sala"
   },
+
+  "niveles_texto": "Desde los 3 meses hasta los 6 años.",
 
   "niveles": [
     { "nombre": "Sala Cuna", "edad": "3 meses a 2 años", "horario": "Editar horario", "color": "#ef4b4b" },
@@ -25,6 +36,7 @@
   ],
   "jornadas_nota": "Contamos con horario extendido. Consulta por jornada completa y media jornada.",
 
+  "galeria_texto": "Cada mes celebramos algo distinto. Toca una celebración para ver sus fotos.",
   "galeria": [
     { "titulo": "Cumpleaños 2026", "fotos": ["fotos/cumpleanos-2.jpg", "fotos/cumpleanos-3.jpg", "fotos/cumpleanos-1.jpg"], "respaldo": "fotos/cumpleanos.svg" },
     { "titulo": "Fonda Be Happy 🇨🇱", "fotos": ["fotos/fonda-1.jpg", "fotos/fonda-2.jpg", "fotos/fonda-3.jpg"], "respaldo": "fotos/fonda.svg" },
@@ -40,6 +52,7 @@
     { "texto": "Aquí va un tercer comentario (reemplazar o borrar).", "autor": "Nombre del apoderado" }
   ],
 
+  "contacto_texto": "Agenda una visita, recorre las salas y el patio, y conversa con el equipo.",
   "contacto": {
     "direccion": "Las Hualtatas 9082, Vitacura, Santiago",
     "whatsapp": "56965092786",

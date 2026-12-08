@@ -1,0 +1,14 @@
+# Herramientas de diseño y del editor (no son parte del sitio)
+.impeccable/
+.claude/
+
+# Secretos y configuración local
+.env
+.env.*
+*.key
+*.pem
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
