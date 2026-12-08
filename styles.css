@@ -375,6 +375,28 @@ h2.hand { font-size: clamp(3rem, 5.6vw, 4.8rem); color: var(--ink); margin-botto
 .visor-prev { left: clamp(4px, 1.5vw, 20px); top: 50%; translate: 0 -50%; }
 .visor-next { right: clamp(4px, 1.5vw, 20px); top: 50%; translate: 0 -50%; }
 
+/* Foto ampliada dentro del visor */
+.visor-ver { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; max-width: 100%; border-radius: 2px; transition: transform .3s var(--ease); }
+.visor-ver:hover { transform: scale(1.02); }
+.zoom {
+  position: fixed; inset: 0; z-index: 95; display: grid; place-items: center;
+  background: rgba(13, 20, 38, .94); padding: clamp(64px, 6vw, 90px) clamp(10px, 7vw, 100px);
+  animation: fade .25s var(--ease); cursor: zoom-out;
+}
+.zoom[hidden] { display: none; }
+.zoom img {
+  max-width: 100%; height: auto; cursor: default; box-sizing: border-box;
+  background: var(--print); padding: clamp(6px, 1vw, 12px); border-radius: 2px; box-shadow: 0 30px 60px -20px #000;
+}
+.zoom-close { top: clamp(10px, 2.5vw, 30px); right: clamp(10px, 2.5vw, 30px); }
+.zoom-prev { left: clamp(6px, 2vw, 30px); top: 50%; translate: 0 -50%; }
+.zoom-next { right: clamp(6px, 2vw, 30px); top: 50%; translate: 0 -50%; }
+@media (max-width: 600px) {
+  .zoom { padding: 70px 8px 90px; }
+  .zoom-prev, .zoom-next { top: auto; bottom: 18px; translate: none; }
+  .zoom-prev { left: calc(50% - 64px); } .zoom-next { right: calc(50% - 64px); }
+}
+
 /* ---------- Tablet y celular: una página a la vez ---------- */
 @media (max-width: 960px) {
   .spread { grid-template-columns: 1fr; background: var(--page); }

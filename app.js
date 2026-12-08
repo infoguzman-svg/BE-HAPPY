@@ -141,11 +141,39 @@ function initVisor(gal) {
   v.innerHTML = `<div class="visor-page"><h2 class="visor-title"></h2><div class="visor-track"></div><p class="visor-count" aria-live="polite"></p></div>
     <button class="visor-btn visor-close" aria-label="Cerrar">${ico('i-close')}</button>
     <button class="visor-btn visor-prev" aria-label="Fotos anteriores">${ico('i-back')}</button>
-    <button class="visor-btn visor-next" aria-label="Fotos siguientes">${ico('i-next')}</button>`;
+    <button class="visor-btn visor-next" aria-label="Fotos siguientes">${ico('i-next')}</button>
+    <div class="zoom" hidden><img alt="">
+      <button class="visor-btn zoom-close" aria-label="Cerrar foto ampliada">${ico('i-close')}</button>
+      <button class="visor-btn zoom-prev" aria-label="Foto anterior">${ico('i-back')}</button>
+      <button class="visor-btn zoom-next" aria-label="Foto siguiente">${ico('i-next')}</button></div>`;
   document.body.appendChild(v);
   const track = v.querySelector('.visor-track'), count = v.querySelector('.visor-count'), title = v.querySelector('.visor-title');
   const prev = v.querySelector('.visor-prev'), next = v.querySelector('.visor-next');
-  let n = 0, origen = null;
+  const zoom = v.querySelector('.zoom'), zImg = zoom.querySelector('img');
+  const zPrev = zoom.querySelector('.zoom-prev'), zNext = zoom.querySelector('.zoom-next');
+  let n = 0, origen = null, fotos = [], zi = -1;
+  // Foto ampliada: al tocar una foto del visor se ve en grande; se cierra con la X, Esc o tocando fuera.
+  const zShow = i => {
+    zi = (i + n) % n; zImg.src = fotos[zi];
+    zImg.alt = track.children[zi].querySelector('img').alt;
+    zPrev.hidden = zNext.hidden = n < 2;
+  };
+  // Ajusta la foto al máximo que cabe en pantalla, aunque el archivo sea más chico.
+  const zFit = () => {
+    if (zoom.hidden || !zImg.naturalWidth) return;
+    const cs = getComputedStyle(zoom), pi = parseFloat(getComputedStyle(zImg).paddingLeft) * 2;
+    const w = zoom.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - pi;
+    const h = zoom.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - pi;
+    const k = Math.min(w / zImg.naturalWidth, h / zImg.naturalHeight);
+    zImg.style.width = Math.floor(zImg.naturalWidth * k + pi) + 'px';
+  };
+  zImg.addEventListener('load', zFit);
+  addEventListener('resize', zFit);
+  const zOpen = i => { zShow(i); zoom.hidden = false; zFit(); zoom.querySelector('.zoom-close').focus(); };
+  const zClose = () => {
+    if (zoom.hidden) return; zoom.hidden = true;
+    const b = track.children[zi] && track.children[zi].querySelector('.visor-ver'); b && b.focus();
+  };
   const paso = () => (track.firstElementChild ? track.firstElementChild.getBoundingClientRect().width : track.clientWidth) || 1;
   const porVista = () => Math.max(1, Math.round(track.clientWidth / paso()));
   const idx = () => Math.round(track.scrollLeft / paso());
@@ -156,13 +184,13 @@ function initVisor(gal) {
     prev.hidden = next.hidden = n <= pv;
     prev.disabled = i <= 0; next.disabled = i + pv >= n;
   };
-  const close = () => { v.classList.remove('open'); document.body.style.overflow = ''; origen && origen.focus(); };
+  const close = () => { zoom.hidden = true; v.classList.remove('open'); document.body.style.overflow = ''; origen && origen.focus(); };
   const open = (g, el) => {
-    origen = el; n = g.fotos.length;
+    origen = el; n = g.fotos.length; fotos = g.fotos;
     v.setAttribute('aria-label', 'Fotos: ' + g.titulo);
     title.textContent = g.titulo;
     track.classList.toggle('sola', n === 1);
-    track.innerHTML = g.fotos.map((s, k) => `<figure class="mount visor-slide" style="--rot:${k % 2 ? 1.5 : -1.5}deg"><span class="print"><img src="${esc(s)}" alt="${esc(g.titulo)}, foto ${k + 1} de ${n}"></span></figure>`).join('');
+    track.innerHTML = g.fotos.map((s, k) => `<figure class="mount visor-slide" style="--rot:${k % 2 ? 1.5 : -1.5}deg"><button class="visor-ver" data-k="${k}" aria-label="Agrandar foto ${k + 1} de ${n}"><span class="print"><img src="${esc(s)}" alt="${esc(g.titulo)}, foto ${k + 1} de ${n}"></span></button></figure>`).join('');
     v.classList.add('open'); document.body.style.overflow = 'hidden';
     track.scrollLeft = 0; upd(); v.querySelector('.visor-close').focus();
   };
@@ -170,6 +198,11 @@ function initVisor(gal) {
     const f = e.target.closest('.foto'); if (f) open(gal[+f.dataset.i], f);
   });
   track.addEventListener('scroll', upd, { passive: true });
+  track.addEventListener('click', e => { const b = e.target.closest('.visor-ver'); if (b) zOpen(+b.dataset.k); });
+  zoom.querySelector('.zoom-close').onclick = zClose;
+  zPrev.onclick = () => zShow(zi - 1);
+  zNext.onclick = () => zShow(zi + 1);
+  zoom.addEventListener('click', e => { if (e.target === zoom) zClose(); });
   addEventListener('resize', () => v.classList.contains('open') && upd());
   v.querySelector('.visor-close').onclick = close;
   prev.onclick = () => go(idx() - porVista());
@@ -177,11 +210,12 @@ function initVisor(gal) {
   v.addEventListener('click', e => { if (e.target === v) close(); });
   addEventListener('keydown', e => {
     if (!v.classList.contains('open')) return;
-    if (e.key === 'Escape') close();
-    if (e.key === 'ArrowRight') go(idx() + porVista());
-    if (e.key === 'ArrowLeft') go(idx() - porVista());
-    if (e.key === 'Tab') { // mantiene el foco dentro del visor
-      const b = [...v.querySelectorAll('button:not([hidden]):not([disabled])')];
+    const z = !zoom.hidden;
+    if (e.key === 'Escape') z ? zClose() : close();
+    if (e.key === 'ArrowRight') z ? zShow(zi + 1) : go(idx() + porVista());
+    if (e.key === 'ArrowLeft') z ? zShow(zi - 1) : go(idx() - porVista());
+    if (e.key === 'Tab') { // mantiene el foco dentro del visor (o de la foto ampliada)
+      const b = [...(z ? zoom : v).querySelectorAll('button:not([hidden]):not([disabled])')].filter(x => z || !zoom.contains(x));
       const i = b.indexOf(document.activeElement);
       e.preventDefault(); b[(i + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus();
     }
