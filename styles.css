@@ -40,7 +40,6 @@
   --cover-deep: #c93f86;
   /* Páginas */
   --page: #17213a;
-  --page-2: #1c2846;
   --page-line: rgba(255, 255, 255, .14);
   /* Tinta */
   --ink: #f4f6fb;
@@ -97,7 +96,7 @@ h2.hand { font-size: clamp(3rem, 5.6vw, 4.8rem); color: var(--ink); margin-botto
 }
 .btn-sun {
   background: var(--gel); color: var(--gel-ink);
-  box-shadow: 0 3px 0 rgba(0, 0, 0, .0), 0 8px 18px -6px rgba(0, 0, 0, .45);
+  box-shadow: 0 8px 18px -6px rgba(0, 0, 0, .45);
 }
 .btn-sun:hover { transform: translateY(-2px) rotate(-1deg); box-shadow: 0 14px 26px -10px rgba(0, 0, 0, .55); }
 .btn-sun:active { transform: translateY(0) rotate(0); }
