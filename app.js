@@ -122,6 +122,13 @@ btn.addEventListener('click', () => { const o = links.classList.toggle('open'); 
 links.addEventListener('click', e => { if (e.target.tagName === 'A') cerrarMenu(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('open')) { cerrarMenu(); btn.focus(); } });
 
+// El logo siempre lleva al comienzo de la página
+document.querySelector('.brand').addEventListener('click', e => {
+  e.preventDefault(); cerrarMenu();
+  scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  history.replaceState(null, '', location.pathname + location.search);
+});
+
 // Sombra en la barra y botón flotante de WhatsApp al bajar
 const nav = document.getElementById('nav'), flot = document.querySelector('.wa-float'), hero = document.getElementById('inicio');
 const onScroll = () => {
