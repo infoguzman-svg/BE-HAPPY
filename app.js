@@ -32,15 +32,19 @@ fetch('content.json', { cache: 'no-store' })
       if (v) { el.textContent = v; el.hidden = false; }
     });
 
-    // Fotos de la portada
-    const giroPortada = ['m1', 'm2', 'm3'];
+    // Fotos de la portada: cuelgan de un cordel con perritos de ropa.
     const portada = (d.portada_fotos || []).filter(f => f && f.foto).slice(0, 3);
     if (portada.length) {
       const caja = document.getElementById('portada-fotos'), aviso = caja.querySelector('.aviso');
       caja.querySelectorAll('figure').forEach(f => f.remove());
-      caja.insertAdjacentHTML('afterbegin', portada.map((f, i) =>
-        `<figure class="mount ${giroPortada[i]}"><span class="print"><img src="${esc(f.foto)}" alt="${esc(f.descripcion || f.texto)}" width="456" height="642"${i ? ' loading="lazy"' : ''}></span>${f.texto ? `<figcaption>${esc(limpio(f.texto))}</figcaption>` : ''}</figure>`).join(''));
-      caja.appendChild(aviso);
+      aviso.insertAdjacentHTML('beforebegin', portada.map((f, i) =>
+        `<figure class="colgada c${i + 1}"><span class="pinza"></span><span class="print"><img src="${esc(f.foto)}" alt="${esc(f.descripcion || f.texto)}" width="456" height="642"${i ? ' loading="lazy"' : ''}></span>${f.texto ? `<figcaption>${esc(limpio(f.texto))}</figcaption>` : ''}</figure>`).join(''));
+    }
+    // Video de fondo opcional (por ejemplo, uno hecho con Acedata): "portada_video": "fotos/patio.mp4"
+    if (d.portada_video && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const h = document.getElementById('inicio');
+      h.insertAdjacentHTML('afterbegin', `<video class="hero-video" src="${esc(d.portada_video)}" autoplay muted loop playsinline aria-hidden="true"></video>`);
+      h.classList.add('con-video');
     }
     const qs = d.quienes_somos || {};
     if (qs.foto) document.querySelector('#nos-foto img').src = qs.foto;
@@ -64,15 +68,15 @@ fetch('content.json', { cache: 'no-store' })
 
     // Quiénes somos: lo que más nos importa, escrito en la página.
     document.getElementById('destacados').innerHTML = (qs.destacados || []).map((x, i) =>
-      `<li style="--c:${sobrePagina(franjas[(i * 3) % franjas.length])};--rot:${i % 2 ? 1 : -1.2}deg">
-        <h3>${esc(limpio(x.titulo))}</h3><p>${esc(limpio(x.texto))}</p></li>`).join('');
+      `<li class="rv" style="--c:${franjas[[0, 3, 7, 5][i % 4]]};--rot:${i % 2 ? 1.5 : -1.5}deg">
+        <span class="ico" aria-hidden="true"><svg><use href="#d-${i % 4}"/></svg></span><h3>${esc(limpio(x.titulo))}</h3><p>${esc(limpio(x.texto))}</p></li>`).join('');
 
     // Niveles: una pestaña de color por nivel, como el índice del álbum.
     const niveles = d.niveles || [];
     document.getElementById('niveles-list').innerHTML = niveles.map((n, k) => {
       const { c: bg, t } = legible(n.color);
       const hora = esEjemplo(n.horario) ? '' : `<p class="hora">${esc(n.horario)}</p>`;
-      return `<li class="nivel" style="--c:${bg};--t:${t};--k:${k % 4}"><span class="tab" aria-hidden="true">${esc((n.nombre || '?')[0])}</span>
+      return `<li class="nivel rv" style="--c:${bg};--t:${t};--k:${k % 4}"><span class="tab" aria-hidden="true">${esc((n.nombre || '?')[0])}</span>
         <h3>${esc(n.nombre)}</h3><p class="edad">${esc(n.edad)}</p>${hora}</li>`;
     }).join('');
 
@@ -87,7 +91,7 @@ fetch('content.json', { cache: 'no-store' })
     const lista = document.getElementById('galeria-list');
     const pintar = (g, i) => {
       const varias = g.fotos.length > 1;
-      return `<button class="foto${varias ? ' stack' : ''}" data-i="${i}" style="--rot:${giros[i % giros.length]}deg" aria-label="Ver ${varias ? g.fotos.length + ' fotos' : 'la foto'}: ${esc(g.titulo)}">
+      return `<button class="foto${varias ? ' stack' : ''}" data-i="${i}" style="--rot:${giros[i % giros.length]}deg;--pin:${franjas[(i * 3) % franjas.length]}" aria-label="Ver ${varias ? g.fotos.length + ' fotos' : 'la foto'}: ${esc(g.titulo)}">
         <span class="mount"><span class="print pile"><img src="${esc(g.fotos[0])}" alt="" decoding="async" width="456" height="524" onerror="this.onerror=null;this.src='${esc(g.respaldo)}'"></span></span>
         <span class="cap">${esc(g.titulo)}</span>${varias ? `<span class="cnt">${g.fotos.length} fotos</span>` : ''}</button>`;
     };
@@ -110,6 +114,7 @@ fetch('content.json', { cache: 'no-store' })
     document.querySelectorAll('[data-if-testimonios]').forEach(a => a.hidden = t.length === 0);
     document.getElementById('testimonios-list').innerHTML = t.map((x, i) =>
       `<figure class="testimonio" style="--c:${sobrePagina(franjas[(i * 3) % franjas.length])}"><blockquote>${esc(x.texto)}</blockquote>${esEjemplo(x.autor) ? '' : `<figcaption>${esc(x.autor)}</figcaption>`}</figure>`).join('');
+    revelar();
   })
   .catch(err => console.error('No se pudo leer content.json', err));
 
@@ -228,3 +233,26 @@ function initVisor(gal) {
     }
   });
 }
+
+// Movimiento: los recortes aparecen al bajar y el cielo de la portada sigue al mouse.
+const moverse = matchMedia('(prefers-reduced-motion: reduce)');
+let obs;
+function revelar() {
+  if (moverse.matches || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('anim');
+  obs = obs || new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visto'); obs.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv:not(.visto)').forEach(el => obs.observe(el));
+}
+revelar();
+moverse.addEventListener('change', () => {
+  if (moverse.matches) { document.documentElement.classList.remove('anim'); document.querySelectorAll('.rv').forEach(el => el.classList.add('visto')); }
+});
+hero.addEventListener('pointermove', e => {
+  if (moverse.matches || e.pointerType !== 'mouse') return;
+  const r = hero.getBoundingClientRect();
+  hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+  hero.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+});
+hero.addEventListener('pointerleave', () => { hero.style.setProperty('--mx', 0); hero.style.setProperty('--my', 0); });
