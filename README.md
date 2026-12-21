@@ -21,6 +21,8 @@ Otros textos que puedes cambiar en `content.json`:
 - `"quienes_somos"` → `"frase"`: la frase grande escrita a mano. `"foto"` y `"foto_texto"`: la foto de esa sección.
 - `"niveles_texto"`, `"galeria_texto"`, `"contacto_texto"`: el texto bajo cada título.
 
+- `"portada_video"` (opcional): un video corto para el fondo de la portada, por ejemplo uno hecho con Acedata. Súbelo a `fotos/` y escribe `"portada_video": "fotos/patio.mp4"`. Mientras esté vacío se ven el sol y el arcoíris dibujados. Usa solo escenas sin niños.
+
 Los emojis (✨, 🇨🇱, ❤️…) se pueden dejar en `content.json`, pero la web no los muestra: en algunos computadores se ven como letras o cuadros.
 
 ## Cambiar o agregar fotos

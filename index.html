@@ -34,65 +34,102 @@
     </button>
   </header>
 
-  <main class="album">
-    <!-- Portada: primera doble página del álbum -->
-    <section id="inicio" class="spread hero">
-      <span class="ribbon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  <main class="patio">
+    <!-- Portada: el patio al aire libre, con sol, arcoíris y fotos colgando de un cordel -->
+    <section id="inicio" class="hero">
+      <div class="cielo" aria-hidden="true">
+        <svg class="sol" viewBox="-100 -100 200 200"><g class="rayos"><path d="M0-92V-70M0 70V92M-92 0H-70M70 0H92M-65-65-50-50M50 50 65 65M-65 65-50 50M50-50 65-65"/></g><circle r="52"/></svg>
+        <svg class="arcoiris" viewBox="0 0 900 460">
+          <path pathLength="1" d="M10 450a440 440 0 0 1 880 0" stroke="#ef4b4b"/>
+          <path pathLength="1" d="M30 450a420 420 0 0 1 840 0" stroke="#f7a21b"/>
+          <path pathLength="1" d="M50 450a400 400 0 0 1 800 0" stroke="#fcd23c"/>
+          <path pathLength="1" d="M70 450a380 380 0 0 1 760 0" stroke="#3fb24a"/>
+          <path pathLength="1" d="M90 450a360 360 0 0 1 720 0" stroke="#2f7fd8"/>
+          <path pathLength="1" d="M110 450a340 340 0 0 1 680 0" stroke="#8a4fc9"/>
+        </svg>
+        <span class="nube n1"></span><span class="nube n2"></span><span class="nube n3"></span>
+        <svg class="mariposa" viewBox="0 0 40 30"><path d="M20 15C10 0 0 4 4 14s12 6 16 1c4 5 12 14 16 1S30 0 20 15Z"/></svg>
+      </div>
 
-      <div class="page page-l">
-        <h1 class="hand" data-c="eslogan">Un lugar para crecer felices</h1>
-        <svg class="scribble" viewBox="0 0 320 18" aria-hidden="true"><path d="M4 12c40-8 80-9 120-5s70 5 110-2 58-4 82 0"/></svg>
-        <p class="hero-place">
-          <svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>
-          <span><span data-c="nombre">Jardín Infantil Be Happy</span> · Vitacura</span>
-        </p>
-        <p class="hero-desc" data-c="descripcion"></p>
-        <div class="hero-cta">
-          <a class="btn btn-sun btn-big" data-wa target="_blank" rel="noopener">
-            <svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Agenda tu visita por WhatsApp
-          </a>
-          <a class="link-hand" href="#niveles">Ver niveles y edades <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <div class="hero-in">
+        <div class="recorte hero-card">
+          <span class="cinta" aria-hidden="true"></span>
+          <svg class="sticker st-estrella" aria-hidden="true"><use href="#s-estrella"/></svg>
+          <svg class="sticker st-corazon" aria-hidden="true"><use href="#s-corazon"/></svg>
+          <svg class="sticker st-carita" aria-hidden="true"><use href="#s-carita"/></svg>
+          <h1 class="hand" data-c="eslogan">Un lugar para crecer felices</h1>
+          <svg class="scribble" viewBox="0 0 320 18" aria-hidden="true"><path d="M4 12c40-8 80-9 120-5s70 5 110-2 58-4 82 0"/></svg>
+          <p class="hero-place">
+            <svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>
+            <span><span data-c="nombre">Jardín Infantil Be Happy</span> · Vitacura</span>
+          </p>
+          <p class="hero-desc" data-c="descripcion"></p>
+          <div class="hero-cta">
+            <a class="btn btn-sun btn-big" data-wa target="_blank" rel="noopener">
+              <svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Agenda tu visita por WhatsApp
+            </a>
+            <a class="link-hand" href="#niveles">Ver niveles y edades <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+
+        <div class="cordel" id="portada-fotos">
+          <svg class="cuerda" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10Q300 90 600 6"/></svg>
+          <figure class="colgada c1"><span class="pinza"></span><span class="print"><img src="fotos/fonda-2.jpg" alt="Niño con chamanto y chupalla en la Fonda Be Happy" width="456" height="642"></span><figcaption>Fonda Be Happy</figcaption></figure>
+          <figure class="colgada c2"><span class="pinza"></span><span class="print"><img src="fotos/mama-1.jpg" alt="Celebración del Día de la Mamá en el jardín" width="456" height="642"></span><figcaption>Día de la mamá</figcaption></figure>
+          <figure class="colgada c3"><span class="pinza"></span><span class="print"><img src="fotos/papa-1.jpg" alt="Celebración del Día del Papá en el jardín" width="456" height="642"></span><figcaption>Día del papá</figcaption></figure>
+          <p class="aviso" data-c="aviso" hidden></p>
         </div>
       </div>
 
-      <div class="page page-r hero-photos" id="portada-fotos">
-        <figure class="mount m1"><span class="print"><img src="fotos/fonda-2.jpg" alt="Niño con chamanto y chupalla en la Fonda Be Happy" width="456" height="642"></span><figcaption>Fonda Be Happy</figcaption></figure>
-        <figure class="mount m2"><span class="print"><img src="fotos/mama-1.jpg" alt="Celebración del Día de la Mamá en el jardín" width="456" height="642"></span><figcaption>Día de la mamá</figcaption></figure>
-        <figure class="mount m3"><span class="print"><img src="fotos/papa-1.jpg" alt="Celebración del Día del Papá en el jardín" width="456" height="642"></span><figcaption>Día del papá</figcaption></figure>
-        <p class="aviso" data-c="aviso" hidden></p>
+      <div class="cerros" aria-hidden="true">
+        <svg viewBox="0 0 1600 220" preserveAspectRatio="none"><path class="c-atras" d="M0 90C220 10 420 20 640 75S1100 10 1600 70V220H0Z"/><path class="c-adelante" d="M0 150C300 90 520 110 800 145S1300 95 1600 135V220H0Z"/></svg>
+        <svg class="flor f1"><use href="#s-flor"/></svg><svg class="flor f2"><use href="#s-flor"/></svg><svg class="flor f3"><use href="#s-flor"/></svg><svg class="flor f4"><use href="#s-flor"/></svg><svg class="flor f5"><use href="#s-flor"/></svg>
       </div>
     </section>
 
-    <section id="nosotros" class="spread">
-      <div class="page page-l">
-        <h2 class="hand" data-c="quienes_somos.titulo">Quiénes somos</h2>
-        <p class="frase hand" data-c="quienes_somos.frase" hidden></p>
-        <p class="lead" data-c="quienes_somos.texto"></p>
-        <figure class="mount m-wide" id="nos-foto"><span class="print"><img src="fotos/cumpleanos-3.jpg" alt="Un cumpleaños en la sala del jardín" width="456" height="642" loading="lazy"></span><figcaption data-c="quienes_somos.foto_texto">Un cumpleaños en la sala</figcaption></figure>
+    <section id="nosotros" class="zona zona-crema">
+      <div class="zona-in dos">
+        <div class="recorte rv">
+          <span class="cinta" aria-hidden="true"></span>
+          <svg class="sticker st-estrella" aria-hidden="true"><use href="#s-estrella"/></svg>
+          <h2 class="hand" data-c="quienes_somos.titulo">Quiénes somos</h2>
+          <p class="frase hand" data-c="quienes_somos.frase" hidden></p>
+          <p class="lead" data-c="quienes_somos.texto"></p>
+        </div>
+        <figure class="colgada sola rv" id="nos-foto"><span class="pinza"></span><span class="print"><img src="fotos/cumpleanos-3.jpg" alt="Un cumpleaños en la sala del jardín" width="456" height="642" loading="lazy"></span><figcaption data-c="quienes_somos.foto_texto">Un cumpleaños en la sala</figcaption></figure>
       </div>
-      <div class="page page-r">
-        <ul class="destacados" id="destacados"></ul>
-      </div>
+      <ul class="destacados zona-in" id="destacados"></ul>
+      <svg class="ola" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C120 10 240 10 360 34S600 62 720 36 960 6 1080 30 1320 60 1440 34V60H0Z" fill="#cdeeff"/></svg>
     </section>
 
-    <section id="niveles" class="spread">
-      <div class="page page-l">
-        <h2 class="hand">Niveles y horarios</h2>
-        <p class="lead" data-c="niveles_texto">Desde los 3 meses hasta los 6 años.</p>
-        <p class="note">
-          <svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>
-          <span data-c="jornadas_nota"></span>
-        </p>
-      </div>
-      <div class="page page-r">
+    <section id="niveles" class="zona zona-cielo">
+      <span class="nube n2" aria-hidden="true"></span>
+      <svg class="volantin" viewBox="0 0 120 220" aria-hidden="true"><path d="M60 4 112 60 60 120 8 60Z" fill="#ee5fa7"/><path d="M60 4V120M8 60H112" stroke="#fff" stroke-width="4"/><path d="M60 120c-14 22 14 36 0 56s14 30 0 44" fill="none" stroke="#17213a" stroke-width="2"/><path d="M52 150l8 6 8-6M52 182l8 6 8-6" fill="none" stroke="#fcd23c" stroke-width="5" stroke-linecap="round"/></svg>
+      <div class="zona-in dos">
+        <div class="recorte der rv">
+          <span class="cinta" aria-hidden="true"></span>
+          <svg class="sticker st-carita" aria-hidden="true"><use href="#s-carita"/></svg>
+          <h2 class="hand">Niveles y horarios</h2>
+          <p class="lead" data-c="niveles_texto">Desde los 3 meses hasta los 6 años.</p>
+          <p class="note">
+            <svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>
+            <span data-c="jornadas_nota"></span>
+          </p>
+        </div>
         <ol class="niveles-list" id="niveles-list"></ol>
       </div>
+      <svg class="ola" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C120 10 240 10 360 34S600 62 720 36 960 6 1080 30 1320 60 1440 34V60H0Z" fill="#ffe8f3"/></svg>
     </section>
 
-    <section id="galeria" class="spread spread-full">
-      <div class="page">
+    <section id="galeria" class="zona zona-rosa">
+      <svg class="banderines" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8Q720 70 1440 8" fill="none" stroke="#17213a" stroke-width="2"/></svg>
+      <div class="banderas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="zona-in">
         <div class="gal-head">
-          <h2 class="hand">Nuestras celebraciones</h2>
+          <div class="recorte etiqueta rv">
+            <svg class="sticker st-corazon" aria-hidden="true"><use href="#s-corazon"/></svg>
+            <h2 class="hand">Nuestras celebraciones</h2>
+          </div>
           <p data-c="galeria_texto">Toca una celebración para ver sus fotos.</p>
         </div>
         <div class="galeria-list" id="galeria-list"></div>
@@ -100,34 +137,47 @@
           <svg class="i" aria-hidden="true"><use href="#i-ig"/></svg>Más fotos en Instagram <span id="ig-user2"></span>
         </a>
       </div>
+      <svg class="ola" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C120 10 240 10 360 34S600 62 720 36 960 6 1080 30 1320 60 1440 34V60H0Z" fill="#cdeeff"/></svg>
     </section>
 
-    <section id="testimonios" class="spread spread-full" hidden>
-      <div class="page">
-        <h2 class="hand">Lo que dicen las familias</h2>
-        <div class="testimonios-list" id="testimonios-list"></div>
+    <section id="testimonios" class="zona zona-cielo" hidden>
+      <div class="zona-in">
+        <div class="recorte rv">
+          <span class="cinta" aria-hidden="true"></span>
+          <h2 class="hand">Lo que dicen las familias</h2>
+          <div class="testimonios-list" id="testimonios-list"></div>
+        </div>
       </div>
     </section>
 
-    <section id="contacto" class="spread">
-      <div class="page page-l">
-        <h2 class="hand">Ven a conocernos</h2>
-        <p class="lead" data-c="contacto_texto">Agenda una visita, recorre las salas y el patio, y conversa con el equipo.</p>
-        <dl class="datos">
-          <div><dt>Dirección</dt><dd id="dir"></dd></div>
-          <div><dt>WhatsApp</dt><dd><a data-wa target="_blank" rel="noopener" id="wa-num"></a></dd></div>
-          <div><dt>Instagram</dt><dd><a data-ig target="_blank" rel="noopener" id="ig-user"></a></dd></div>
-          <div id="email-row" hidden><dt>Correo</dt><dd><a id="email"></a></dd></div>
-        </dl>
-        <a class="btn btn-sun btn-big" data-wa target="_blank" rel="noopener">
-          <svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Agendar una visita
-        </a>
-      </div>
-      <div class="page page-r">
-        <figure class="mount mapa">
+    <section id="contacto" class="zona zona-cielo zona-final">
+      <span class="nube n1" aria-hidden="true"></span><span class="nube n3" aria-hidden="true"></span>
+      <div class="zona-in dos">
+        <div class="recorte rv">
+          <span class="cinta" aria-hidden="true"></span>
+          <svg class="sticker st-estrella" aria-hidden="true"><use href="#s-estrella"/></svg>
+          <svg class="sticker st-corazon" aria-hidden="true"><use href="#s-corazon"/></svg>
+          <h2 class="hand">Ven a conocernos</h2>
+          <p class="lead" data-c="contacto_texto">Agenda una visita, recorre las salas y el patio, y conversa con el equipo.</p>
+          <dl class="datos">
+            <div><dt>Dirección</dt><dd id="dir"></dd></div>
+            <div><dt>WhatsApp</dt><dd><a data-wa target="_blank" rel="noopener" id="wa-num"></a></dd></div>
+            <div><dt>Instagram</dt><dd><a data-ig target="_blank" rel="noopener" id="ig-user"></a></dd></div>
+            <div id="email-row" hidden><dt>Correo</dt><dd><a id="email"></a></dd></div>
+          </dl>
+          <a class="btn btn-sun btn-big" data-wa target="_blank" rel="noopener">
+            <svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Agendar una visita
+          </a>
+        </div>
+        <figure class="mapa rv">
+          <span class="cinta" aria-hidden="true"></span>
           <span class="print"><iframe id="mapa" title="Mapa de ubicación del jardín" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></span>
           <figcaption><a id="mapa-link" target="_blank" rel="noopener">Abrir en Google Maps <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></figcaption>
         </figure>
+      </div>
+      <div class="cerros" aria-hidden="true">
+        <svg viewBox="0 0 1600 220" preserveAspectRatio="none"><path class="c-atras" d="M0 90C220 10 420 20 640 75S1100 10 1600 70V220H0Z"/><path class="c-adelante" d="M0 150C300 90 520 110 800 145S1300 95 1600 135V220H0Z"/></svg>
+        <svg class="flor f1"><use href="#s-flor"/></svg><svg class="flor f3"><use href="#s-flor"/></svg><svg class="flor f5"><use href="#s-flor"/></svg>
       </div>
     </section>
   </main>
@@ -144,6 +194,14 @@
   <!-- Íconos -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
+      <symbol id="s-estrella" viewBox="0 0 40 40"><path d="M20 2l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z" fill="#fcd23c" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+      <symbol id="s-corazon" viewBox="0 0 40 36"><path d="M20 34S2 22 2 11A9 9 0 0 1 20 7a9 9 0 0 1 18 4c0 11-18 23-18 23z" fill="#ee5fa7" stroke="#fff" stroke-width="2.5"/></symbol>
+      <symbol id="s-carita" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#3fb24a" stroke="#fff" stroke-width="2.5"/><path d="M13 23c3 5 11 5 14 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="14.5" cy="15" r="2.2" fill="#fff"/><circle cx="25.5" cy="15" r="2.2" fill="#fff"/></symbol>
+      <symbol id="s-flor" viewBox="0 0 34 70"><path d="M17 70V30" stroke="#2a8634" stroke-width="4"/><g fill="var(--p, #ee5fa7)"><circle cx="17" cy="8" r="7"/><circle cx="27" cy="16" r="7"/><circle cx="23" cy="28" r="7"/><circle cx="11" cy="28" r="7"/><circle cx="7" cy="16" r="7"/></g><circle cx="17" cy="19" r="6" fill="#fcd23c"/></symbol>
+      <symbol id="d-0" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.7 0 2-1.3 1.3-2.4-.8-1.2-.2-2.6 1.3-2.6H17a4 4 0 0 0 4-4c0-5-4-9-9-9Z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></g></symbol>
+      <symbol id="d-1" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-6M12 15a5 5 0 0 0 5-5 5 5 0 0 0-3-4.6A4 4 0 0 0 6.5 7 4.5 4.5 0 0 0 7 15Z"/></g></symbol>
+      <symbol id="d-2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 20S3 14 3 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 9 2.5C21 14 12 20 12 20Z"/></symbol>
+      <symbol id="d-3" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 9 7l8 8Z"/><path d="M14 4c1 1 1 2 0 3M19 6c-1 .5-1.5 1.5-1 3M17 11c1-.5 2-.3 3 .5"/></g></symbol>
       <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3Z"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
       <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
