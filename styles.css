@@ -502,8 +502,7 @@ h2.hand { font-size: clamp(2.5rem, 4vw, 3.5rem); color: var(--ink); margin-botto
   .hero-in, .dos { grid-template-columns: 1fr; }
   .hero { padding-top: 46px; }
   .sol { left: auto; right: 4%; top: 1%; width: 70px; }
-  .arcoiris { width: 88vw; left: 6vw; bottom: 14%; }
-  .hero-card { order: 0; }
+  .arcoiris { width: 88vw; left: 6vw; top: 130px; bottom: auto; }
   .cordel { margin-top: 40px; }
   .nivel { margin-left: 0; }
   .colgada.sola { width: min(320px, 80%); }
@@ -554,7 +553,7 @@ h2.hand { font-size: clamp(2.5rem, 4vw, 3.5rem); color: var(--ink); margin-botto
   .nav-cta { padding: 12px; }
   .nav-cta .i { width: 1.4em; height: 1.4em; }
   .hero h1 { font-size: clamp(2.5rem, 12vw, 3.2rem); }
-  .hero { padding-top: 22px; padding-bottom: 90px; }
+  .hero { padding-top: 64px; padding-bottom: 90px; }
   .zona { padding-top: 44px; padding-bottom: 64px; }
   .zona-final { padding-bottom: 120px; }
   .hero-desc { font-size: 1rem; }
