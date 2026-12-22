@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muestra · Portada mar y burbujas · Be Happy</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { background: #1f6dbf; overflow-x: hidden; }
+    .mar-hero { position: relative; min-height: calc(100svh - 84px); overflow: hidden; display: grid; align-items: center;
+      padding: clamp(24px, 4vh, 48px) var(--edge) clamp(150px, 26vh, 230px); --mx: 0; --my: 0;
+      background: linear-gradient(#1f6dbf 0%, #4f8fd2 25%, #a9cdea 52%, #f4f9fd 70%, #fff 74%); }
+
+    /* Nubes: tres capas que viajan a distinta velocidad */
+    .capa { position: absolute; left: 0; width: 200%; height: 100%; top: 0; display: flex; pointer-events: none; animation: corre linear infinite; }
+    .capa svg { width: 50%; height: 100%; flex: none; }
+    .capa-1 { animation-duration: 140s; opacity: .55; }
+    .capa-2 { animation-duration: 90s; opacity: .7; }
+    .capa-3 { animation-duration: 60s; opacity: .85; }
+    @keyframes corre { to { transform: translateX(-50%); } }
+    .nubes { position: absolute; inset: 0 0 26% 0; translate: calc(var(--mx) * -12px) calc(var(--my) * -6px); transition: translate .6s ease-out; }
+
+    /* Mar: olas que se mueven */
+    .mar { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(140px, 27vh, 230px);
+      background: linear-gradient(#9fe1fb 0%, #6cc3ee 35%, #3b8fd0 75%, #1d5ea8 100%); }
+    .ola-capa { position: absolute; left: 0; width: 200%; height: 44px; display: flex; animation: corre linear infinite; }
+    .ola-capa svg { width: 50%; height: 100%; flex: none; }
+    .o1 { top: -30px; animation-duration: 16s; }
+    .o2 { top: -22px; animation-duration: 11s; animation-direction: reverse; }
+    .o3 { top: -14px; animation-duration: 8s; }
+    .brillo { position: absolute; height: 4px; border-radius: 4px; background: rgba(255,255,255,.55); animation: brilla 3s ease-in-out infinite alternate; }
+    @keyframes brilla { from { opacity: .15; translate: -20px 0; } to { opacity: .8; translate: 20px 0; } }
+
+    /* Sol y arcoíris */
+    .sol { left: 6%; top: 6%; z-index: 1; }
+    .arcoiris { left: 4%; right: auto; bottom: clamp(140px, 27vh, 230px); width: min(46vw, 680px); z-index: 1; }
+    .arcoiris path { stroke-width: 29; }
+
+    /* Recuadro */
+    .mar-in { position: relative; z-index: 3; width: 100%; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+    .mar-in .recorte { grid-column: 2; }
+    .mar-in h1 { font-size: clamp(2.8rem, min(4.6vw, 8.2vh), 4.6rem); color: var(--ink); max-width: 12ch; }
+    .bote { position: absolute; z-index: 2; bottom: clamp(100px, 19vh, 180px); left: 33%; width: clamp(70px, 7vw, 110px); animation: bote 3s ease-in-out infinite alternate; }
+    @keyframes bote { from { rotate: -6deg; translate: 0 4px; } to { rotate: 6deg; translate: 0 -6px; } }
+
+    /* Burbujas: recorren toda la página y se revientan al tocarlas */
+    .burbujas { position: fixed; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
+    .burbuja { position: absolute; bottom: -140px; border-radius: 50%; pointer-events: auto; cursor: pointer;
+      background: radial-gradient(circle at 50% 55%, #c8cfff 0%, #8f9cf5 45%, #5a5be0 80%);
+      box-shadow: inset 0 0 0 3px #2b2fb0, inset -6px -8px 14px rgba(40, 30, 150, .35);
+      animation: sube linear forwards; }
+    .burbuja::before { content: ""; position: absolute; left: 22%; top: 12%; width: 46%; height: 18%; border-radius: 50%; border-top: 4px solid rgba(255,255,255,.85); rotate: -18deg; }
+    .burbuja::after { content: ""; position: absolute; right: 18%; bottom: 16%; width: 16%; height: 16%; border-radius: 50%; background: #fff; box-shadow: -10% 0 0 0 #fff; }
+    .burbuja i { display: block; width: 100%; height: 100%; animation: bambolea ease-in-out infinite alternate; }
+    @keyframes sube { to { transform: translateY(calc(-100vh - 200px)); } }
+    @keyframes bambolea { from { translate: -14px 0; } to { translate: 14px 0; } }
+    .burbuja.pop { animation: revienta .25s ease-out forwards !important; }
+    @keyframes revienta { to { scale: 1.6; opacity: 0; } }
+
+    /* Botón de música */
+    .musica { position: fixed; left: 16px; bottom: 16px; z-index: 60; display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 18px; border: 0; border-radius: 999px; background: #fff; color: var(--texto); font: 800 1rem var(--sans);
+      box-shadow: 0 6px 0 var(--cover), 0 10px 20px -8px rgba(0,0,0,.4); cursor: pointer; }
+    .musica svg { width: 24px; height: 24px; }
+    .musica[aria-pressed="true"] { background: var(--gel); }
+    .musica[aria-pressed="true"] .nota { animation: nota .8s ease-in-out infinite alternate; transform-origin: 50% 80%; }
+    @keyframes nota { to { rotate: 12deg; } }
+    .muestra-tag { position: fixed; right: 16px; bottom: 16px; z-index: 60; background: var(--page); color: var(--ink); padding: 8px 14px; border-radius: 10px; font-weight: 800; font-size: .85rem; }
+
+    @media (max-width: 960px) {
+      .mar-in { grid-template-columns: 1fr; }
+      .mar-in .recorte { grid-column: 1; }
+      .arcoiris { width: 90vw; left: 5vw; }
+      .sol { left: auto; right: 4%; top: 2%; width: 70px; }
+      .bote { left: auto; right: 8%; z-index: 4; }
+    }
+    @media (prefers-reduced-motion: reduce) { .burbujas { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a href="./" class="brand" aria-label="Jardín Infantil Be Happy, inicio">
+      <span class="brand-ring" aria-hidden="true"></span>
+      <img src="logo.svg" alt="" width="104" height="104">
+    </a>
+    <nav class="links" id="links" aria-label="Secciones">
+      <a href="./#nosotros" style="--c:var(--r1);--c-ink:var(--gel-ink)">Nosotros</a>
+      <a href="./#niveles" style="--c:var(--r2);--c-ink:var(--gel-ink)">Niveles</a>
+      <a href="./#galeria" style="--c:var(--r4);--c-ink:var(--gel-ink)">Celebraciones</a>
+      <a href="./#contacto" style="--c:var(--r7);--c-ink:#fff">Contacto</a>
+    </nav>
+    <a class="btn btn-sun nav-cta" href="https://wa.me/56965092786" target="_blank" rel="noopener">
+      <svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span>Agendar visita</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="mar-hero" id="inicio">
+      <div class="nubes" aria-hidden="true">
+        <div class="capa capa-1"><svg viewBox="0 0 1600 500" preserveAspectRatio="none"><use href="#nubes-a"/></svg><svg viewBox="0 0 1600 500" preserveAspectRatio="none"><use href="#nubes-a"/></svg></div>
+        <div class="capa capa-2"><svg viewBox="0 0 1600 500" preserveAspectRatio="none"><use href="#nubes-b"/></svg><svg viewBox="0 0 1600 500" preserveAspectRatio="none"><use href="#nubes-b"/></svg></div>
+        <div class="capa capa-3"><svg viewBox="0 0 1600 500" preserveAspectRatio="none"><use href="#nubes-c"/></svg><svg viewBox="0 0 1600 500" preserveAspectRatio="none"><use href="#nubes-c"/></svg></div>
+      </div>
+
+      <svg class="sol" viewBox="-100 -100 200 200" aria-hidden="true"><g class="rayos"><path d="M0-92V-70M0 70V92M-92 0H-70M70 0H92M-65-65-50-50M50 50 65 65M-65 65-50 50M50-50 65-65"/></g><circle r="52"/></svg>
+      <svg class="arcoiris" viewBox="-10 -10 920 470" aria-hidden="true">
+        <path pathLength="1" d="M14 450a436 436 0 0 1 872 0" stroke="#ef4b4b"/>
+        <path pathLength="1" d="M42 450a408 408 0 0 1 816 0" stroke="#f7a21b"/>
+        <path pathLength="1" d="M70 450a380 380 0 0 1 760 0" stroke="#fcd23c"/>
+        <path pathLength="1" d="M98 450a352 352 0 0 1 704 0" stroke="#3fb24a"/>
+        <path pathLength="1" d="M126 450a324 324 0 0 1 648 0" stroke="#2f7fd8"/>
+        <path pathLength="1" d="M154 450a296 296 0 0 1 592 0" stroke="#8a4fc9"/>
+      </svg>
+
+      <div class="mar" aria-hidden="true">
+        <div class="ola-capa o1"><svg viewBox="0 0 800 44" preserveAspectRatio="none"><use href="#ola" fill="#5f86b8"/></svg><svg viewBox="0 0 800 44" preserveAspectRatio="none"><use href="#ola" fill="#5f86b8"/></svg></div>
+        <div class="ola-capa o2"><svg viewBox="0 0 800 44" preserveAspectRatio="none"><use href="#ola" fill="#2f6fe0"/></svg><svg viewBox="0 0 800 44" preserveAspectRatio="none"><use href="#ola" fill="#2f6fe0"/></svg></div>
+        <div class="ola-capa o3"><svg viewBox="0 0 800 44" preserveAspectRatio="none"><use href="#ola" fill="#c9d6ff"/></svg><svg viewBox="0 0 800 44" preserveAspectRatio="none"><use href="#ola" fill="#c9d6ff"/></svg></div>
+        <span class="brillo" style="left:12%;top:38%;width:90px"></span>
+        <span class="brillo" style="left:40%;top:58%;width:140px;animation-delay:-1s"></span>
+        <span class="brillo" style="left:72%;top:30%;width:70px;animation-delay:-2s"></span>
+        <span class="brillo" style="left:86%;top:66%;width:110px;animation-delay:-.5s"></span>
+      </div>
+
+      <svg class="bote" viewBox="0 0 120 110" aria-hidden="true"><path d="M60 8v64" stroke="#17213a" stroke-width="4"/><path d="M62 12 104 66H62Z" fill="#fff" stroke="#17213a" stroke-width="3" stroke-linejoin="round"/><path d="M58 20 24 66h34Z" fill="#ee5fa7" stroke="#17213a" stroke-width="3" stroke-linejoin="round"/><path d="M10 74h100l-14 26H24Z" fill="#ef4b4b" stroke="#17213a" stroke-width="3" stroke-linejoin="round"/><path d="M60 8l16 6-16 6" fill="#fcd23c"/></svg>
+
+      <div class="mar-in">
+        <div class="recorte">
+          <span class="cinta" aria-hidden="true"></span>
+          <svg class="sticker st-estrella" aria-hidden="true"><use href="#s-estrella"/></svg>
+          <svg class="sticker st-corazon" aria-hidden="true"><use href="#s-corazon"/></svg>
+          <svg class="sticker st-carita" aria-hidden="true"><use href="#s-carita"/></svg>
+          <h1 class="hand">Un lugar para crecer felices</h1>
+          <svg class="scribble" viewBox="0 0 320 18" aria-hidden="true"><path d="M4 12c40-8 80-9 120-5s70 5 110-2 58-4 82 0"/></svg>
+          <p class="hero-place"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span>Jardín Infantil Be Happy · Vitacura</span></p>
+          <p class="hero-desc">Estamos ubicados en Vitacura y tenemos excelentes áreas para disfrutar el aire libre. Agenda tu visita y ven a conocernos.</p>
+          <div class="hero-cta">
+            <a class="btn btn-sun btn-big" href="https://wa.me/56965092786" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Agenda tu visita por WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="burbujas" id="burbujas" aria-hidden="true"></div>
+
+  <button class="musica" id="musica" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><g class="nota"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></g></svg>
+    <span>Poner música</span>
+  </button>
+  <audio id="audio" src="assets/audio/musica.mp3" loop preload="none"></audio>
+  <span class="muestra-tag">Muestra</span>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="nubes-a" viewBox="0 0 1600 500"><g fill="#cfe4f7"><path d="M80 140a50 50 0 0 1 90-30 40 40 0 0 1 70 20h20a26 26 0 0 1 0 52H90a30 30 0 0 1-10-42Z"/><path d="M600 90a60 60 0 0 1 110-30 46 46 0 0 1 80 26h24a30 30 0 0 1 0 60H610a34 34 0 0 1-10-56Z"/><path d="M1120 160a46 46 0 0 1 84-24 36 36 0 0 1 62 18h18a24 24 0 0 1 0 48h-156a28 28 0 0 1-8-42Z"/><path d="M1400 60a40 40 0 0 1 70-20 30 30 0 0 1 52 14h14a20 20 0 0 1 0 40h-128a22 22 0 0 1-8-34Z"/></g></symbol>
+      <symbol id="nubes-b" viewBox="0 0 1600 500"><g fill="#e3f0fb"><path d="M200 280a80 80 0 0 1 150-40 60 60 0 0 1 104 34h30a40 40 0 0 1 0 80H214a46 46 0 0 1-14-74Z"/><path d="M900 230a70 70 0 0 1 128-36 52 52 0 0 1 92 30h26a36 36 0 0 1 0 72H912a40 40 0 0 1-12-66Z"/><path d="M1380 300a60 60 0 0 1 110-30 44 44 0 0 1 78 26h20a30 30 0 0 1 0 60h-198a34 34 0 0 1-10-56Z"/></g></symbol>
+      <symbol id="nubes-c" viewBox="0 0 1600 500"><g fill="#f4f9fe"><path d="M20 400a100 100 0 0 1 190-50 76 76 0 0 1 132 42h40a50 50 0 0 1 0 100H40a56 56 0 0 1-20-92Z"/><path d="M640 380a110 110 0 0 1 200-50 80 80 0 0 1 140 44h40a52 52 0 0 1 0 104H660a60 60 0 0 1-20-98Z"/><path d="M1240 410a80 80 0 0 1 150-40 60 60 0 0 1 106 34h30a40 40 0 0 1 0 80h-270a46 46 0 0 1-16-74Z"/></g></symbol>
+      <symbol id="ola" viewBox="0 0 800 44"><path d="M0 22C50 4 100 4 150 22S250 40 300 22 400 4 450 22 550 40 600 22 700 4 750 22 800 40 800 22V44H0Z"/></symbol>
+      <symbol id="s-estrella" viewBox="0 0 40 40"><path d="M20 2l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z" fill="#fcd23c" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+      <symbol id="s-corazon" viewBox="0 0 40 36"><path d="M20 34S2 22 2 11A9 9 0 0 1 20 7a9 9 0 0 1 18 4c0 11-18 23-18 23z" fill="#ee5fa7" stroke="#fff" stroke-width="2.5"/></symbol>
+      <symbol id="s-carita" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#3fb24a" stroke="#fff" stroke-width="2.5"/><path d="M13 23c3 5 11 5 14 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="14.5" cy="15" r="2.2" fill="#fff"/><circle cx="25.5" cy="15" r="2.2" fill="#fff"/></symbol>
+      <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3Z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    </defs>
+  </svg>
+
+  <script>
+    // Burbujas que suben por toda la pantalla; al tocarlas se revientan.
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+    const caja = document.getElementById('burbujas');
+    function burbuja(inicial) {
+      if (quieto.matches || document.hidden) return;
+      const b = document.createElement('span');
+      const t = Math.random() < .25 ? 90 + Math.random() * 70 : 18 + Math.random() * 46;
+      const dur = 9 + Math.random() * 10;
+      b.className = 'burbuja';
+      b.style.cssText = `left:${Math.random() * 100}vw;width:${t}px;height:${t}px;animation-duration:${dur}s;` +
+        (inicial ? `animation-delay:-${Math.random() * dur}s;` : '');
+      b.innerHTML = `<i style="animation-duration:${1.6 + Math.random() * 2}s"></i>`;
+      b.addEventListener('pointerdown', () => { b.classList.add('pop'); setTimeout(() => b.remove(), 260); });
+      b.addEventListener('animationend', e => { if (e.animationName === 'sube') b.remove(); });
+      caja.appendChild(b);
+    }
+    for (let i = 0; i < 14; i++) burbuja(true);
+    setInterval(() => { if (caja.children.length < 22) burbuja(false); }, 900);
+
+    // Música: los navegadores no dejan que suene sola, así que se enciende con el botón.
+    const btnM = document.getElementById('musica'), audio = document.getElementById('audio');
+    btnM.addEventListener('click', () => {
+      if (audio.paused) { audio.volume = .6; audio.play(); btnM.setAttribute('aria-pressed', 'true'); btnM.querySelector('span').textContent = 'Pausar música'; }
+      else { audio.pause(); btnM.setAttribute('aria-pressed', 'false'); btnM.querySelector('span').textContent = 'Poner música'; }
+    });
+
+    // El cielo sigue un poco al mouse.
+    const hero = document.getElementById('inicio');
+    hero.addEventListener('pointermove', e => {
+      if (quieto.matches || e.pointerType !== 'mouse') return;
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+      hero.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+    });
+  </script>
+</body>
+</html>
