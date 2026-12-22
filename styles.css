@@ -261,6 +261,11 @@ body { background: var(--cielo); }
 .n3 { top: 14%; left: 0; scale: 1.15; animation-duration: 85s; animation-delay: -60s; }
 @keyframes viaja { from { translate: -260px 0; } to { translate: 100vw 0; } }
 .mariposa { position: absolute; left: 38%; bottom: 26%; width: 40px; fill: var(--cover); animation: vuela 9s ease-in-out infinite alternate; }
+.pajaros { position: absolute; left: 30%; top: 9%; width: clamp(80px, 7vw, 120px); fill: none; stroke: var(--cover); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; animation: bandada 26s linear infinite; }
+.pajaros path { transform-box: fill-box; transform-origin: center; animation: aletea .5s ease-in-out infinite alternate; }
+.pajaros .p2 { animation-delay: -.2s; } .pajaros .p3 { animation-delay: -.35s; }
+@keyframes aletea { to { transform: scaleY(-.5); } }
+@keyframes bandada { 0% { translate: -40vw 20px; } 50% { translate: 10vw -10px; } 100% { translate: 70vw 10px; } }
 @keyframes vuela { 50% { translate: 120px -50px; } to { translate: 240px 10px; } }
 
 .hero-in { position: relative; z-index: 2; width: 100%; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(30px, 4vw, 70px); align-items: center; }
@@ -502,9 +507,12 @@ h2.hand { font-size: clamp(2.5rem, 4vw, 3.5rem); color: var(--ink); margin-botto
   .hero-in, .dos { grid-template-columns: 1fr; }
   .hero { padding-top: 46px; }
   .sol { left: auto; right: 4%; top: 1%; width: 70px; }
-  .arcoiris { width: 88vw; left: 6vw; bottom: 14%; }
-  .hero-card { order: 0; }
-  .cordel { margin-top: 40px; }
+  .arcoiris { width: 84vw; left: 6vw; top: 110px; bottom: auto; }
+  .hero .cordel { margin-top: 0; padding-top: min(54vw, 400px); }
+  .cordel .cuerda { display: none; }
+  .cordel .colgada { display: none; }
+  .mariposa { left: 12%; top: 150px; bottom: auto; }
+  .pajaros { top: 70px; }
   .nivel { margin-left: 0; }
   .colgada.sola { width: min(320px, 80%); }
   .galeria-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -554,7 +562,7 @@ h2.hand { font-size: clamp(2.5rem, 4vw, 3.5rem); color: var(--ink); margin-botto
   .nav-cta { padding: 12px; }
   .nav-cta .i { width: 1.4em; height: 1.4em; }
   .hero h1 { font-size: clamp(2.5rem, 12vw, 3.2rem); }
-  .hero { padding-top: 22px; padding-bottom: 90px; }
+  .hero { padding-top: 64px; padding-bottom: 90px; }
   .zona { padding-top: 44px; padding-bottom: 64px; }
   .zona-final { padding-bottom: 120px; }
   .hero-desc { font-size: 1rem; }
