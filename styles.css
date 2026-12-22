@@ -247,7 +247,7 @@ body { background: var(--cielo); }
 .rayos { transform-origin: 0 0; animation: gira 18s linear infinite; }
 @keyframes gira { to { rotate: 1turn; } }
 .arcoiris { position: absolute; right: 1%; bottom: 17%; width: min(46vw, 700px); }
-.arcoiris path { fill: none; stroke-width: 19; stroke-linecap: round; stroke-dasharray: 1; animation: dibuja 1.6s cubic-bezier(.5, 0, .2, 1) backwards; }
+.arcoiris path { fill: none; stroke-width: 29; stroke-linecap: round; stroke-dasharray: 1; animation: dibuja 1.6s cubic-bezier(.5, 0, .2, 1) backwards; }
 .arcoiris path:nth-child(2) { animation-delay: .12s; } .arcoiris path:nth-child(3) { animation-delay: .24s; }
 .arcoiris path:nth-child(4) { animation-delay: .36s; } .arcoiris path:nth-child(5) { animation-delay: .48s; }
 .arcoiris path:nth-child(6) { animation-delay: .6s; }
