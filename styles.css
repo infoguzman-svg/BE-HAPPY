@@ -241,12 +241,12 @@ body { background: var(--cielo); }
 /* ---------- Portada ---------- */
 .hero { position: relative; min-height: min(760px, calc(100svh - 84px)); display: grid; align-items: center; padding: clamp(28px, 3.5vh, 48px) var(--edge) clamp(96px, 15vh, 140px); overflow: hidden; --mx: 0; --my: 0; }
 .cielo { position: absolute; inset: 0; pointer-events: none; translate: calc(var(--mx) * -14px) calc(var(--my) * -8px); transition: translate .5s ease-out; }
-.sol { position: absolute; left: 45%; top: 3%; width: clamp(80px, 8vw, 128px); }
+.sol { position: absolute; left: 47%; top: 2%; width: clamp(80px, 8vw, 128px); }
 .sol circle { fill: var(--gel); }
 .sol .rayos path { stroke: var(--gel); stroke-width: 10; stroke-linecap: round; fill: none; }
 .rayos { transform-origin: 0 0; animation: gira 18s linear infinite; }
 @keyframes gira { to { rotate: 1turn; } }
-.arcoiris { position: absolute; right: 1%; bottom: 17%; width: min(46vw, 700px); }
+.arcoiris { position: absolute; left: 1%; bottom: 17%; width: min(46vw, 700px); }
 .arcoiris path { fill: none; stroke-width: 29; stroke-linecap: round; stroke-dasharray: 1; animation: dibuja 1.6s cubic-bezier(.5, 0, .2, 1) backwards; }
 .arcoiris path:nth-child(2) { animation-delay: .12s; } .arcoiris path:nth-child(3) { animation-delay: .24s; }
 .arcoiris path:nth-child(4) { animation-delay: .36s; } .arcoiris path:nth-child(5) { animation-delay: .48s; }
@@ -260,10 +260,11 @@ body { background: var(--cielo); }
 .n2 { top: 22%; left: 0; scale: .7; animation-duration: 52s; animation-delay: -34s; }
 .n3 { top: 14%; left: 0; scale: 1.15; animation-duration: 85s; animation-delay: -60s; }
 @keyframes viaja { from { translate: -260px 0; } to { translate: 100vw 0; } }
-.mariposa { position: absolute; left: 44%; bottom: 26%; width: 40px; fill: var(--cover); animation: vuela 9s ease-in-out infinite alternate; }
+.mariposa { position: absolute; left: 38%; bottom: 26%; width: 40px; fill: var(--cover); animation: vuela 9s ease-in-out infinite alternate; }
 @keyframes vuela { 50% { translate: 120px -50px; } to { translate: 240px 10px; } }
 
-.hero-in { position: relative; z-index: 2; width: 100%; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(30px, 4vw, 70px); align-items: center; }
+.hero-in { position: relative; z-index: 2; width: 100%; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(30px, 4vw, 70px); align-items: center; }
+.hero-card { order: 2; }
 .hero-card { animation: aparece 1s var(--rebote) backwards; }
 @keyframes aparece { from { opacity: 0; scale: .6; rotate: -10deg; } }
 .hero h1 { font-size: clamp(2.8rem, min(4.6vw, 8.2vh), 4.6rem); color: var(--ink); max-width: 12ch; }
@@ -501,7 +502,8 @@ h2.hand { font-size: clamp(2.5rem, 4vw, 3.5rem); color: var(--ink); margin-botto
   .hero-in, .dos { grid-template-columns: 1fr; }
   .hero { padding-top: 46px; }
   .sol { left: auto; right: 4%; top: 1%; width: 70px; }
-  .arcoiris { width: 88vw; right: 6vw; bottom: 14%; }
+  .arcoiris { width: 88vw; left: 6vw; bottom: 14%; }
+  .hero-card { order: 0; }
   .cordel { margin-top: 40px; }
   .nivel { margin-left: 0; }
   .colgada.sola { width: min(320px, 80%); }
