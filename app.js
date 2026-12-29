@@ -35,9 +35,9 @@ fetch('content.json', { cache: 'no-store' })
     // Fotos de la portada: cuelgan de un cordel con perritos de ropa.
     const portada = (d.portada_fotos || []).filter(f => f && f.foto).slice(0, 3);
     if (portada.length) {
-      const caja = document.getElementById('portada-fotos'), aviso = caja.querySelector('.aviso');
-      caja.querySelectorAll('figure').forEach(f => f.remove());
-      aviso.insertAdjacentHTML('beforebegin', portada.map((f, i) =>
+      const caja = document.getElementById('portada-fotos'), aviso = caja && caja.querySelector('.aviso');
+      if (caja) caja.querySelectorAll('figure').forEach(f => f.remove());
+      if (aviso) aviso.insertAdjacentHTML('beforebegin', portada.map((f, i) =>
         `<figure class="colgada c${i + 1}"><span class="pinza"></span><span class="print"><img src="${esc(f.foto)}" alt="${esc(f.descripcion || f.texto)}" width="456" height="642"${i ? ' loading="lazy"' : ''}></span>${f.texto ? `<figcaption>${esc(limpio(f.texto))}</figcaption>` : ''}</figure>`).join(''));
     }
     // Video de fondo opcional (por ejemplo, uno hecho con Acedata): "portada_video": "fotos/patio.mp4"
@@ -256,3 +256,32 @@ hero.addEventListener('pointermove', e => {
   hero.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3));
 });
 hero.addEventListener('pointerleave', () => { hero.style.setProperty('--mx', 0); hero.style.setProperty('--my', 0); });
+
+// Portada: burbujas y música
+{
+// Burbujas que suben por toda la pantalla; al tocarlas se revientan.
+const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+const cajaB = document.getElementById('burbujas');
+function burbuja(inicial) {
+  if (quieto.matches || document.hidden) return;
+  const b = document.createElement('span');
+  const t = Math.random() < .25 ? 90 + Math.random() * 70 : 18 + Math.random() * 46;
+  const dur = 9 + Math.random() * 10;
+  b.className = 'burbuja';
+  b.style.cssText = `left:${Math.random() * 100}vw;width:${t}px;height:${t}px;animation-duration:${dur}s;` +
+    (inicial ? `animation-delay:-${Math.random() * dur}s;` : '');
+  b.innerHTML = `<i style="animation-duration:${1.6 + Math.random() * 2}s"></i>`;
+  b.addEventListener('pointerdown', () => { b.classList.add('pop'); setTimeout(() => b.remove(), 260); });
+  b.addEventListener('animationend', e => { if (e.animationName === 'sube') b.remove(); });
+  cajaB.appendChild(b);
+}
+for (let i = 0; i < 14; i++) burbuja(true);
+setInterval(() => { if (cajaB.children.length < 22) burbuja(false); }, 900);
+
+// Música: los navegadores no dejan que suene sola, así que se enciende con el botón.
+const btnM = document.getElementById('musica'), audio = document.getElementById('audio');
+btnM.addEventListener('click', () => {
+  if (audio.paused) { audio.volume = .6; audio.play(); btnM.setAttribute('aria-pressed', 'true'); btnM.querySelector('span').textContent = 'Pausar música'; }
+  else { audio.pause(); btnM.setAttribute('aria-pressed', 'false'); btnM.querySelector('span').textContent = 'Poner música'; }
+});
+}

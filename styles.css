@@ -597,3 +597,79 @@ h2.hand { font-size: clamp(2.5rem, 4vw, 3.5rem); color: var(--ink); margin-botto
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .cielo, .cerros { translate: none !important; }
 }
+
+/* Portada: cielo con nubes, mar, burbujas y música (antes "Ejemplo portada 2") */
+.mar-hero { position: relative; min-height: calc(100svh - 84px); overflow: hidden; display: grid; align-items: center;
+  padding: clamp(24px, 4vh, 48px) var(--edge) clamp(150px, 26vh, 230px); --mx: 0; --my: 0;
+  background: linear-gradient(#1f6dbf 0%, #4f8fd2 25%, #a9cdea 52%, #f4f9fd 70%, #fff 74%); }
+
+/* Nubes: tres capas que viajan a distinta velocidad */
+.capa { position: absolute; left: 0; width: 200%; height: 100%; top: 0; display: flex; pointer-events: none; animation: corre linear infinite; }
+.capa svg { width: 50%; height: 100%; flex: none; }
+.capa-1 { animation-duration: 140s; opacity: .55; }
+.capa-2 { animation-duration: 90s; opacity: .7; }
+.capa-3 { animation-duration: 60s; opacity: .85; }
+@keyframes corre { to { transform: translateX(-50%); } }
+.nubes { position: absolute; inset: 0 0 26% 0; translate: calc(var(--mx) * -12px) calc(var(--my) * -6px); transition: translate .6s ease-out; }
+
+/* Mar: olas que se mueven */
+.mar { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(140px, 27vh, 230px);
+  background: linear-gradient(#9fe1fb 0%, #6cc3ee 35%, #3b8fd0 75%, #1d5ea8 100%); }
+.ola-capa { position: absolute; left: 0; width: 200%; height: 44px; display: flex; animation: corre linear infinite; }
+.ola-capa svg { width: 50%; height: 100%; flex: none; }
+.o1 { top: -30px; animation-duration: 16s; }
+.o2 { top: -22px; animation-duration: 11s; animation-direction: reverse; }
+.o3 { top: -14px; animation-duration: 8s; }
+.brillo { position: absolute; height: 4px; border-radius: 4px; background: rgba(255,255,255,.55); animation: brilla 3s ease-in-out infinite alternate; }
+@keyframes brilla { from { opacity: .15; translate: -20px 0; } to { opacity: .8; translate: 20px 0; } }
+
+/* Sol y arcoíris */
+.mar-hero .sol { left: 6%; top: 6%; z-index: 1; }
+.mar-hero .arcoiris { left: 4%; right: auto; top: auto; bottom: clamp(140px, 27vh, 230px); width: min(46vw, 680px); z-index: 1; }
+
+/* Recuadro */
+.mar-in { position: relative; z-index: 3; width: 100%; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.mar-in .recorte { grid-column: 2; grid-row: 1 / span 2; }
+.mar-in .aviso { grid-column: 1; grid-row: 2; align-self: end; justify-self: start; margin: 0 0 0 4%; max-width: 380px; }
+.ola-mar { position: absolute; left: 0; right: 0; bottom: -1px; z-index: 3; }
+.mar-in h1 { font-size: clamp(2.8rem, min(4.6vw, 8.2vh), 4.6rem); color: var(--ink); max-width: 12ch; }
+.bote { position: absolute; z-index: 2; bottom: clamp(100px, 19vh, 180px); left: 44%; width: clamp(70px, 7vw, 110px); animation: bote 3s ease-in-out infinite alternate; }
+@keyframes bote { from { rotate: -6deg; translate: 0 4px; } to { rotate: 6deg; translate: 0 -6px; } }
+
+/* Burbujas: recorren toda la página y se revientan al tocarlas */
+.burbujas { position: fixed; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
+.burbuja { position: absolute; bottom: -140px; border-radius: 50%; pointer-events: auto; cursor: pointer;
+  background: radial-gradient(circle at 50% 55%, #c8cfff 0%, #8f9cf5 45%, #5a5be0 80%);
+  box-shadow: inset 0 0 0 3px #2b2fb0, inset -6px -8px 14px rgba(40, 30, 150, .35);
+  animation: sube linear forwards; }
+.burbuja::before { content: ""; position: absolute; left: 22%; top: 12%; width: 46%; height: 18%; border-radius: 50%; border-top: 4px solid rgba(255,255,255,.85); rotate: -18deg; }
+.burbuja::after { content: ""; position: absolute; right: 18%; bottom: 16%; width: 16%; height: 16%; border-radius: 50%; background: #fff; box-shadow: -10% 0 0 0 #fff; }
+.burbuja i { display: block; width: 100%; height: 100%; animation: bambolea ease-in-out infinite alternate; }
+@keyframes sube { to { transform: translateY(calc(-100vh - 200px)); } }
+@keyframes bambolea { from { translate: -14px 0; } to { translate: 14px 0; } }
+.burbuja.pop { animation: revienta .25s ease-out forwards !important; }
+@keyframes revienta { to { scale: 1.6; opacity: 0; } }
+
+/* Botón de música */
+.musica { position: fixed; left: 16px; bottom: 16px; z-index: 60; display: inline-flex; align-items: center; gap: 10px;
+  padding: 12px 18px; border: 0; border-radius: 999px; background: #fff; color: var(--texto); font: 800 1rem var(--sans);
+  box-shadow: 0 6px 0 var(--cover), 0 10px 20px -8px rgba(0,0,0,.4); cursor: pointer; }
+.musica svg { width: 24px; height: 24px; }
+.musica[aria-pressed="true"] { background: var(--gel); }
+.musica[aria-pressed="true"] .nota { animation: nota .8s ease-in-out infinite alternate; transform-origin: 50% 80%; }
+@keyframes nota { to { rotate: 12deg; } }
+
+@media (max-width: 960px) {
+  .mar-in { grid-template-columns: 1fr; }
+  .mar-in { padding-top: calc(96px + 46vw); gap: 22px; }
+  .nubes { bottom: auto; height: 220px; top: 60px; }
+  .musica { padding: 12px; }
+  .musica span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .mar-in .recorte, .mar-in .aviso { grid-column: 1; grid-row: auto; }
+  .mar-in .aviso { margin: 0 auto; }
+  .mar-hero .arcoiris { width: 86vw; left: 7vw; top: 110px; bottom: auto; }
+  .mar-hero .sol { left: auto; right: 4%; top: 2%; width: 70px; }
+  .bote { left: auto; right: 8%; z-index: 4; }
+}
+@media (prefers-reduced-motion: reduce) { .burbujas { display: none; } }
+  
