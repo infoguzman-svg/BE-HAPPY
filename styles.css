@@ -673,3 +673,34 @@ h2.hand { font-size: clamp(2.5rem, 4vw, 3.5rem); color: var(--ink); margin-botto
 }
 @media (prefers-reduced-motion: reduce) { .burbujas { display: none; } }
   
+
+/* Pajaritos sobre el mar y animales que saltan */
+.mar-hero .pajaros { z-index: 1; stroke: #fff; width: clamp(90px, 8vw, 140px); }
+.mar-hero .pajaros.b1 { top: 12%; left: 20%; }
+.mar-hero .pajaros.b2 { top: 26%; left: 40%; width: clamp(60px, 5vw, 90px); animation-duration: 34s; animation-delay: -14s; }
+.mar-hero .pajaros.b3 { top: 6%; left: 60%; width: clamp(50px, 4vw, 80px); stroke: #17213a; animation-duration: 40s; animation-delay: -28s; }
+.saltos { position: absolute; inset: 0; pointer-events: none; }
+.salta { position: absolute; top: -6px; opacity: 0; animation: salto ease-in-out infinite; }
+.delfin { width: clamp(110px, 9vw, 160px); }
+.pez { width: clamp(44px, 3.6vw, 64px); }
+.d1 { left: 14%; --dx: 150px; --h: 130px; animation-duration: 9s; }
+.d2 { left: 26%; --dx: 130px; --h: 100px; animation-duration: 11s; animation-delay: -5s; }
+.z1 { left: 34%; --dx: 70px; --h: 80px; animation-duration: 6s; animation-delay: -2s; }
+.z2 { left: 91%; --dx: 40px; --h: 70px; animation-duration: 7s; animation-delay: -4.5s; }
+.z3 { left: 42%; --dx: 50px; --h: 60px; animation-duration: 8s; animation-delay: -1s; }
+@keyframes salto {
+  0%, 60% { opacity: 0; transform: translate(0, 40px) rotate(-45deg); }
+  63% { opacity: 1; transform: translate(0, 14px) rotate(-45deg); }
+  75% { transform: translate(calc(var(--dx) / 2), calc(var(--h) * -1)) rotate(0deg); }
+  87% { opacity: 1; transform: translate(var(--dx), 14px) rotate(45deg); }
+  90%, 100% { opacity: 0; transform: translate(var(--dx), 40px) rotate(45deg); }
+}
+@media (max-width: 960px) {
+  .salta { top: 150px; }
+  .d1 { left: 6%; --dx: 110px; --h: 80px; } .d2 { display: none; } .z2 { left: 70%; --dx: 40px; }
+  .mar-hero .pajaros.b1 { top: 70px; } .mar-hero .pajaros.b2 { top: 140px; } .mar-hero .pajaros.b3 { top: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .salta { opacity: 1; transform: translate(0, -30px); }
+  .d2, .z2, .z3 { display: none; }
+}
